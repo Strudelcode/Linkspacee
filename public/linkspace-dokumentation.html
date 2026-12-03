@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkSpace – Vollständige Feature- & Design-Dokumentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --bg-card: #f8fafc;
+      --code-bg: #1e293b;
+      --accent-purple: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: #f1f5f9;
+      line-height: 1.6;
+      font-size: 14px;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 50px 60px;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    /* Print action bar */
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.2);
+    }
+
+    .action-bar h3 {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-download-pdf {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-download-pdf:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Header styling */
+    .doc-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 30px;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+      background: var(--bg-card);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .meta-item strong {
+      font-size: 13px;
+      color: #0f172a;
+    }
+
+    /* Section styling */
+    section {
+      margin-bottom: 45px;
+      page-break-inside: avoid;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 18px 0 10px 0;
+    }
+
+    p {
+      margin-bottom: 12px;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+      margin-bottom: 16px;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* Code & Architecture */
+    pre {
+      background: var(--code-bg);
+      color: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 14px 0 20px 0;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    /* Print Specific Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        font-size: 12px !important;
+      }
+
+      .container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .action-bar {
+        display: none !important;
+      }
+
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      section {
+        page-break-inside: avoid;
+      }
+
+      pre, .card, .callout {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Action Bar for instant PDF export -->
+    <div class="action-bar">
+      <div>
+        <h3>📄 LinkSpace – Technische Dokumentation</h3>
+        <span style="font-size: 12px; opacity: 0.8;">Klicke auf den Button, um die Dokumentation sofort als PDF zu speichern.</span>
+      </div>
+      <button class="btn-download-pdf" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Als PDF speichern
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="doc-header">
+      <div class="badge">System- & Architektur-Blueprint</div>
+      <h1>LinkSpace – Gesamtübersicht</h1>
+      <p class="subtitle">Vollständiger Feature-Katalog, UI/UX-Design-System und Integrations-Leitfaden</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>Technologie</span>
+          <strong>React, Vite, Tailwind, Firebase</strong>
+        </div>
+        <div class="meta-item">
+          <span>Architektur</span>
+          <strong>Single Page App (SPA)</strong>
+        </div>
+        <div class="meta-item">
+          <span>Design-Stil</span>
+          <strong>Linear / Vercel Dark Mode</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Features -->
+    <section>
+      <h2>1. Vollständiger Feature-Katalog</h2>
+
+      <h3>A. Authentifizierung & Onboarding</h3>
+      <ul>
+        <li><strong>Multi-Provider Auth:</strong> 1-Klick-Login mit Google (Popup mit mobilem Redirect-Fallback), GitHub OAuth und E-Mail/Passwort mit automatischer Passwort-Länge- und Adress-Prüfung.</li>
+        <li><strong>Zero-Barrier Gastmodus:</strong> Nutzer können die Seite sofort ohne Login betreten, Profildaten anlegen und Links testen.</li>
+        <li><strong>Sicherungs-Assistent (SaveGuestModal):</strong> Klickt ein Gast auf „Speichern“, werden alle angelegten Daten verlustfrei in sein neu registriertes Google- oder E-Mail-Konto übernommen.</li>
+        <li><strong>Lokale Ausfallsicherheit:</strong> Synchronisation über Firebase Auth mit sofortigem Vorab-Laden aus dem Browser-<code>localStorage</code> (kein Warten auf Serververbindungen).</li>
+      </ul>
+
+      <h3>B. Profil- & Identitäts-Editor</h3>
+      <ul>
+        <li><strong>Live-Avatar-System:</strong> Bild-Upload mit automatischer WebP-Komprimierung im Browser (verhindert Firestore-Größenlimits). Fallback auf Anfangsbuchstaben bei fehlendem Bild.</li>
+        <li><strong>Echtzeit-Username-Validierung:</strong> Prüfung gegen die Firestore-Collection <code>/usernames/{username}</code>. Atomare Reservierung mit Freigabe alter Usernamen.</li>
+        <li><strong>Display-Name & Biografie:</strong> Live-Zeichenzähler (max. 160 Zeichen) mit Sofort-Spiegelung im Smartphone-Mockup.</li>
+      </ul>
+
+      <h3>C. Link- & Button-System</h3>
+      <ul>
+        <li><strong>Link-Operationen:</strong> Beliebig viele Links anlegen, deaktivieren (ausblenden ohne Löschen) oder löschen.</li>
+        <li><strong>Auto-URL-Reparatur:</strong> Automatische Ergänzung von <code>https://</code> beim Verlassen des Eingabefeldes.</li>
+        <li><strong>Sortierung:</strong> Drag-and-Drop über Anfass-Griffe sowie barrierefreie Pfeilbuttons (Hoch / Runter).</li>
+        <li><strong>Intelligente Auto-Icon-Erkennung:</strong> Erkennt Links zu YouTube, Discord, Steam, Epic Games, Spotify, Twitch, Instagram, TikTok, GitHub, X/Twitter, E-Mail und Online-Shops automatisch.</li>
+        <li><strong>Icon-Picker (IconPickerModal):</strong> Wähle aus SVG/PNG-Standard-Icons (z. B. aus <code>src/assets/icons/</code>), lade eigene Symbole hoch oder nutze dein Profilbild als Button-Icon.</li>
+      </ul>
+
+      <h3>D. Design- & Theme-Customizer</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>🎨 Theme Presets</h4>
+          <p>Fertige 1-Klick-Stile wie Midnight Dark, Clean Light, Cyber Emerald, Sunset Neon, Deep Space und Retro Arcade.</p>
+        </div>
+        <div class="card">
+          <h4>🖼️ Hintergründe</h4>
+          <p>Einfarbig, freie Farbverläufe mit 360°-Winkel-Slider oder eigene Bild-Uploads inkl. Weichzeichner (Blur) und Overlay-Filter.</p>
+        </div>
+        <div class="card">
+          <h4>🔘 Button-Styling</h4>
+          <p>Stile: Solid, Outline, Soft, Glassmorphism. Radius von eckig bis Pill (rund). Schatten und Neon-Glows.</p>
+        </div>
+        <div class="card">
+          <h4>✍️ Typografie</h4>
+          <p>Beliebte Schriften (Inter, Plus Jakarta Sans, Outfit, Poppins, Space Grotesk) oder Upload eigener Font-Dateien (.ttf, .woff2).</p>
+        </div>
+      </div>
+
+      <h3>E. Smartphone-Live-Vorschau</h3>
+      <ul>
+        <li><strong>Reaktives Mockup:</strong> Detailliertes Smartphone-Gehäuse (Notch, Dynamic Island, Statusleiste), das jede Änderung latenzfrei mit 60 FPS rendert.</li>
+        <li><strong>QR-Code Generator:</strong> Erzeugt auf Knopfdruck einen scannbaren, hochauflösenden QR-Code der Profil-URL zum Download und Teilen.</li>
+        <li><strong>Responsive Tab-Leiste:</strong> Auf Smartphones wechselt man per Bottom-Bar bequem zwischen Editor und Vorschau.</li>
+      </ul>
+
+      <h3>F. Öffentliche Profilseite (/:username)</h3>
+      <ul>
+        <li><strong>Mobile-First & Leichtgewichtig:</strong> Schnelle Ladezeiten ohne Editor-Overhead.</li>
+        <li><strong>Native Share-API:</strong> Öffnet auf Mobilgeräten das Teilen-Menü von iOS/Android; kopiert am PC den Link mit Erfolgs-Feedback.</li>
+        <li><strong>Dynamische SEO-Tags:</strong> Passt Titel, Description und OpenGraph-Tags für Social-Media-Vorschauen automatisch an.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Design System -->
+    <section>
+      <h2>2. Design-System & UI-Architektur</h2>
+      <p>Das Design folgt dem minimalistischen Vercel- & Linear-Stil mit feinen Konturen, dunklen Flächen und klaren visuellen Hierarchien.</p>
+
+      <h3>CSS-Farbpalette</h3>
+      <pre><code>:root {
+  --bg-app: #08090d;          /* Tiefschwarzer Grundhintergrund */
+  --bg-card: #0e1117;         /* Erhöhte Modulkarten */
+  --bg-subtle: #141822;       /* Interaktive Steuerelemente */
+  --bg-input: #0a0d13;        /* Eingabefelder */
+  --bg-hover: #1b202e;        /* Hover-Effekte */
+
+  --border-subtle: #1c212d;   /* Dezent abgegrenzte Linien */
+  --border-strong: #2a3142;   /* Sichtbare Kanten */
+  --border-focus: #3b82f6;    /* Fokus-Ring (Blau) */
+
+  --text-main: #f8fafc;       /* Primärtext (Weiß) */
+  --text-secondary: #94a3b8;  /* Sekundärtext (Hellgrau) */
+  --text-muted: #64748b;      /* Beschreibungen / Hilfstexte */
+}</code></pre>
+    </section>
+
+    <!-- 3. Datenmodell -->
+    <section>
+      <h2>3. Firestore-Datenmodell & Sicherheit</h2>
+
+      <h3>Dokument: /profiles/{userId}</h3>
+      <pre><code>{
+  "userId": "string",
+  "username": "string",
+  "displayName": "string",
+  "bio": "string",
+  "avatarUrl": "string (optimiertes Base64 / WebP)",
+  "links": [
+    {
+      "id": "link_123",
+      "title": "Discord Server",
+      "url": "https://discord.gg/...",
+      "active": true,
+      "iconType": "standard | custom | avatar",
+      "icon": "discord"
+    }
+  ],
+  "styling": {
+    "theme": "midnight",
+    "backgroundType": "color | gradient | image",
+    "background": "#090a0f",
+    "buttonStyle": "solid | outline | glass",
+    "radius": 12,
+    "font": "Inter"
+  },
+  "updatedAt": 1727800000000
+}</code></pre>
+
+      <div class="callout">
+        <div class="callout-title">Wichtiger technischer Kniff: Rekursive Datenbereinigung</div>
+        <p>Die Hilfsfunktion <code>deepSanitizeFirestore(obj)</code> filtert vor dem Absenden alle <code>undefined</code>-Felder heraus. Dadurch wird der gefürchtete Firebase-Fehler <em>"Property styling contains an invalid nested entity"</em> zuverlässig verhindert.</p>
+      </div>
+    </section>
+
+    <!-- 4. Übernahme-Leitfaden -->
+    <section>
+      <h2>4. Leitfaden zur Übernahme in deine andere Webseite</h2>
+      <p>Um LinkSpace auf deiner anderen Webseite (z. B. deiner Lernplattform) einzubauen, gehst du in folgenden 3 Schritten vor:</p>
+
+      <ol>
+        <li><strong>Komponenten kopieren:</strong> Übernimm die Dateien <code>ProfileEditor.jsx</code>, <code>LinksEditor.jsx</code>, <code>DesignEditor.jsx</code>, <code>PhonePreview.jsx</code> und <code>LinkIcon.jsx</code>.</li>
+        <li><strong>Icons einbinden:</strong> Kopiere den Ordner <code>src/assets/icons/</code> in dein neues Projekt, damit Steam, Epic Games, Discord und Co. direkt geladen werden.</li>
+        <li><strong>Routing einrichten:</strong> Binde das Dashboard als Tab in dein Hauptmenü ein und setze die Route <code>/:username</code> für das öffentliche Profil auf <code>PublicProfile.jsx</code>.</li>
+      </ol>
+    </section>
+  </div>
+
+</body>
+</html>
